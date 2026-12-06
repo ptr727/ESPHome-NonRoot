@@ -318,7 +318,7 @@ What each type adds beyond that, and how its leaf behaves, is below.
 
 ## 7. This Repository's Pipeline
 
-Sections 1 to 6 are the fleet contract. This section holds what is particular to this repository: its pipeline shape, the hooks it carries, and the guarantees no other repository needs. Its guarantees are numbered past the fleet's, from D10, and its scenarios continue the 5B table from S15, so a fleet item is never renumbered to make room for a local one.
+Sections 1 to 6 are the fleet contract. This section holds what is particular to this repository: its pipeline shape, the hooks it carries, and the guarantees no other repository needs. Its guarantees are numbered past the fleet's, from D10. Its scenarios continue the 5B table from S17. A fleet item is therefore never renumbered to make room for a local one.
 
 ### Workflows and Hooks
 
@@ -404,17 +404,17 @@ They are hand-authored and checked in, each naming the upstream project it is mo
 
 | # | Input | Expected output | Exercises |
 | --- | --- | --- | --- |
-| S15 | pull request touching `Docker/Dockerfile` | `validate` compiles every fixture, `smoke-build` builds the image, nothing is pushed or released, aggregator success | D10.3 |
-| S16 | docs-only push to a pull request whose branch earlier changed `Docker/**` | the test merge commit's diff still sees the image change, so the compile test runs and the branch cannot pass ungated | D10.3 |
-| S17 | docs-only pull request | the decide step reports the compile inputs unchanged, `validate` runs its lint, repo, and prose gates without compiling, `smoke-build` skips, aggregator success | D1.1, D10.3 |
-| S18 | upstream adds an apt package to its base image | the watcher opens a PR against `develop` naming the added package, which does **not** auto-merge and does **not** publish | D10.6 |
-| S19 | a runtime library the toolchain links against is dropped from the Dockerfile | `esp32-bluetooth-proxy.yaml`, the first ESP-IDF fixture, fails and stops the compile test, the aggregator blocks the merge, and a publish of such a tree pushes nothing | D10.3, D10.5 |
-| S20 | an ESPHome release changes a schema a fixture uses | `esphome config` fails before `esphome compile`, naming the fixture to update | D10.4 |
-| S21 | a runtime dependency is missing for RISC-V but not Xtensa | `esp32-bluetooth-proxy.yaml`, which sorts first, passes and `esp32c6-bluetooth-proxy.yaml` fails, isolating it to that toolchain | D10.5 |
-| S22 | the tracker opens an upstream pin bump PR that breaks compiles | the decide step sees `upstream-version.json`, the compile test runs and fails, and the required check blocks auto-merge before the pin reaches `main` | D8.3, D10.3 |
-| S23 | the tracker's pin bump auto-merges to `main` | the plan job sees a push to `main` by the App identity and publishes, and the `main` image carries the new `:<esphome version>` tag | D4.1, D10.2 |
-| S24 | `patch` is dropped from the Dockerfile | the ESP-IDF fixtures that sort before it pass and `esp32s3-audio-opus.yaml` fails at CMake component discovery, isolating it to the `patch` step, and the aggregator blocks the merge | D10.3, D10.5 |
-| S25 | scheduled watcher run while its open PR carries a maintainer's Dockerfile commit | the held step emits a notice, the create-pull-request step skips, the PR branch is unchanged, and the job succeeds | D10.6 |
+| S17 | pull request touching `Docker/Dockerfile` | `validate` compiles every fixture, `smoke-build` builds the image, nothing is pushed or released, aggregator success | D10.3 |
+| S18 | docs-only push to a pull request whose branch earlier changed `Docker/**` | the test merge commit's diff still sees the image change, so the compile test runs and the branch cannot pass ungated | D10.3 |
+| S19 | docs-only pull request | the decide step reports the compile inputs unchanged, `validate` runs its lint, repo, and prose gates without compiling, `smoke-build` skips, aggregator success | D1.1, D10.3 |
+| S20 | upstream adds an apt package to its base image | the watcher opens a PR against `develop` naming the added package, which does **not** auto-merge and does **not** publish | D10.6 |
+| S21 | a runtime library the toolchain links against is dropped from the Dockerfile | `esp32-bluetooth-proxy.yaml`, the first ESP-IDF fixture, fails and stops the compile test, the aggregator blocks the merge, and a publish of such a tree pushes nothing | D10.3, D10.5 |
+| S22 | an ESPHome release changes a schema a fixture uses | `esphome config` fails before `esphome compile`, naming the fixture to update | D10.4 |
+| S23 | a runtime dependency is missing for RISC-V but not Xtensa | `esp32-bluetooth-proxy.yaml`, which sorts first, passes and `esp32c6-bluetooth-proxy.yaml` fails, isolating it to that toolchain | D10.5 |
+| S24 | the tracker opens an upstream pin bump PR that breaks compiles | the decide step sees `upstream-version.json`, the compile test runs and fails, and the required check blocks auto-merge before the pin reaches `main` | D8.3, D10.3 |
+| S25 | the tracker's pin bump auto-merges to `main` | the plan job sees a push to `main` by the App identity and publishes, and the `main` image carries the new `:<esphome version>` tag | D4.1, D10.2 |
+| S26 | `patch` is dropped from the Dockerfile | the ESP-IDF fixtures that sort before it pass and `esp32s3-audio-opus.yaml` fails at CMake component discovery, isolating it to the `patch` step. The aggregator blocks the merge | D10.3, D10.5 |
+| S27 | scheduled watcher run while its open PR carries a maintainer's Dockerfile commit | the held step emits a notice, the create-pull-request step skips, the PR branch is unchanged, and the job succeeds | D10.6 |
 
 The 5C live probe adds one read after a `main` publish: `docker buildx imagetools inspect` shows amd64 and arm64 for `latest`, `:SemVer2`, and `:<esphome version>`, the Docker Hub overview matches `Docker/README.md`, and the image runs as the non-root user (`docker run --user 1001:100 ... esphome version`).
 
