@@ -6,6 +6,8 @@
 	],
 	"settings": {
 		"files.trimTrailingWhitespace": true,
+		"files.encoding": "utf8",
+		"git.alwaysSignOff": true,
 		"[markdown]": {
 			"files.trimTrailingWhitespace": false
 		},
@@ -33,6 +35,7 @@
 	"extensions": {
 		"recommendations": [
 			"davidanson.vscode-markdownlint",
+			"editorconfig.editorconfig",
 			"eamodio.gitlens",
 			"ms-azuretools.vscode-docker",
 			"ms-vscode-remote.vscode-remote-extensionpack",
