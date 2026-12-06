@@ -41,6 +41,7 @@ jobs:
         with:
           ref: develop
           token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
 
       - name: Resolve upstream dependency step
         id: resolve

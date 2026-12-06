@@ -244,23 +244,24 @@ Detailed debug setup details are beyond the scope of this project, refer to my [
 The third-party tools, libraries, and actions this project depends on.
 
 - [actionlint][actionlint-link]: GitHub Actions workflow linter.
+- [CodeRabbit][coderabbit-link]: AI code review service.
 - [Create Pull Request][create-pull-request-link]: GitHub action that opens a pull request from workspace changes.
 - [cspell][cspell-link]: Spell checker.
-- [Docker Build Push Action][docker-build-push-link]: GitHub action that builds and pushes Docker images with Buildx.
-- [Docker Hub Description][docker-hub-description-link]: GitHub action that publishes a Docker Hub repository overview.
-- [Docker Login][docker-login-link]: GitHub action that logs in to a container registry.
-- [Docker Setup Buildx][docker-setup-buildx-link]: GitHub action that sets up Docker Buildx.
-- [Docker Setup QEMU][docker-setup-qemu-link]: GitHub action that installs QEMU for multi-platform builds.
+- [Docker][docker-link]: Container build and runtime platform.
 - [editorconfig-checker][editorconfig-checker-link]: Line-ending and whitespace linter.
-- [ESPHome][esphome-link]: Firmware framework that builds device firmware from YAML configuration.
+- [ESPHome][esphome-link]: Firmware framework for ESP microcontrollers.
 - [ESPHome Device Builder][device-builder-link]: Web dashboard for creating, editing, and building ESPHome devices.
-- [GH Release][gh-release-link]: GitHub action that creates a release.
 - [GitHub Actions][github-actions-link]: CI and automation runner.
+- [GitHub CLI][github-cli-link]: Command-line client for GitHub.
+- [GitHub Copilot][github-copilot-link]: AI coding assistant and code reviewer.
 - [GitHub Dependabot][github-dependabot-link]: Dependency update bot.
+- [jq][jq-link]: JSON processor.
 - [markdownlint-cli2][markdownlint-cli2-link]: Markdown linter.
 - [Nerdbank.GitVersioning][nbgv-link]: Version computation from git height.
+- [Paths Filter][paths-filter-link]: GitHub action that filters jobs by changed paths.
 - [PlatformIO][platformio-link]: Embedded development toolchain and build system.
-- [Python][python-link]: Official Python Docker base image.
+- [pre-commit][pre-commit-link]: Git hook manager.
+- [Qodo][qodo-link]: AI code review service.
 - [uv][uv-link]: Python package and project manager.
 
 ## License
@@ -302,16 +303,13 @@ Licensed under the [MIT License][license]\
 <!-- External -->
 
 [actionlint-link]: https://github.com/rhysd/actionlint
+[coderabbit-link]: https://www.coderabbit.ai/
 [create-pull-request-link]: https://github.com/marketplace/actions/create-pull-request
 [cspell-link]: https://cspell.org
 [devcontainer-link]: https://code.visualstudio.com/docs/devcontainers/containers
 [device-builder-link]: https://github.com/esphome/device-builder
 [device-builder-version-history-link]: https://github.com/esphome/device-builder/blob/main/README.md#version-history
-[docker-build-push-link]: https://github.com/marketplace/actions/build-and-push-docker-images
-[docker-hub-description-link]: https://github.com/marketplace/actions/docker-hub-description
-[docker-login-link]: https://github.com/marketplace/actions/docker-login
-[docker-setup-buildx-link]: https://github.com/marketplace/actions/docker-setup-buildx
-[docker-setup-qemu-link]: https://github.com/marketplace/actions/docker-setup-qemu
+[docker-link]: https://www.docker.com/
 [editorconfig-checker-link]: https://github.com/editorconfig-checker/editorconfig-checker
 [esphome-buildpath-link]: https://esphome.io/components/esphome.html
 [esphome-buildpath-sets-link]: https://github.com/esphome/esphome/blob/2024.5.5/esphome/core/config.py#L204
@@ -324,18 +322,21 @@ Licensed under the [MIT License][license]\
 [esphome-entrypoint-cache-link]: https://github.com/esphome/esphome/blob/2024.5.5/docker/docker_entrypoint.sh#L6
 [esphome-globallib-link]: https://github.com/esphome/esphome/blob/2024.5.5/docker/Dockerfile#L67
 [esphome-installdeps-link]: https://github.com/esphome/esphome/blob/2024.5.5/docker/Dockerfile#L101
-[esphome-link]: https://esphome.io
+[esphome-link]: https://esphome.io/
 [esphome-pkginstall-link]: https://github.com/esphome/esphome/blob/2024.5.5/script/platformio_install_deps.py#L58
 [esphome-verbose-link]: https://esphome.io/guides/cli.html#cmdoption-v-verbose
-[gh-release-link]: https://github.com/marketplace/actions/gh-release
 [github-actions-link]: https://github.com/actions
+[github-cli-link]: https://cli.github.com/
+[github-copilot-link]: https://github.com/features/copilot
 [github-dependabot-link]: https://github.com/dependabot
 [ha-community-link]: https://community.home-assistant.io/t/is-there-a-way-to-run-esphome-in-docker-with-custom-uid-and-gid/668256
 [issue-2752-link]: https://github.com/esphome/issues/issues/2752
 [issue-3558-link]: https://github.com/esphome/issues/issues/3558
 [issue-3929-link]: https://github.com/esphome/issues/issues/3929
+[jq-link]: https://jqlang.org/
 [markdownlint-cli2-link]: https://github.com/DavidAnson/markdownlint-cli2
 [nbgv-link]: https://github.com/dotnet/Nerdbank.GitVersioning
+[paths-filter-link]: https://github.com/dorny/paths-filter
 [pio-cachedir-link]: https://docs.platformio.org/en/latest/projectconf/sections/platformio/options/directory/cache_dir.html#projectconf-pio-cache-dir
 [pio-coredir-env-link]: https://docs.platformio.org/en/latest/envvars.html#envvar-PLATFORMIO_CORE_DIR
 [pio-coredir-link]: https://docs.platformio.org/en/latest/projectconf/sections/platformio/options/directory/core_dir.html#projectconf-pio-core-dir
@@ -347,7 +348,9 @@ Licensed under the [MIT License][license]\
 [pio-platformsdir-link]: https://docs.platformio.org/en/latest/projectconf/sections/platformio/options/directory/platforms_dir.html#projectconf-pio-platforms-dir
 [pip-cache-link]: https://pip.pypa.io/en/stable/topics/caching/#pip-cache-dir
 [platformio-link]: https://platformio.org
+[pre-commit-link]: https://pre-commit.com/
 [python-link]: https://hub.docker.com/_/python
+[qodo-link]: https://www.qodo.ai/
 [tz-link]: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 [uv-link]: https://docs.astral.sh/uv/
 [vscode-python-debug-link]: https://code.visualstudio.com/docs/python/debugging
