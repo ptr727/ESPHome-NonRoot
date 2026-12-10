@@ -22,7 +22,7 @@ jobs:
 
   check-upstream-version:
     name: Check upstream version job
-    uses: ptr727/ProjectTemplate/.github/workflows/check-upstream-version-task.yml@8cd5eeff0b747563ff1d1a9f53d52e6132b75293 # 2.0.1685
+    uses: ptr727/ProjectTemplate/.github/workflows/check-upstream-version-task.yml@5020c1638fdbc45d6e3f5f6d0649492304144d60 # 2.0.1711
     secrets:
       CODEGEN_APP_CLIENT_ID: ${{ secrets.CODEGEN_APP_CLIENT_ID }}
       CODEGEN_APP_PRIVATE_KEY: ${{ secrets.CODEGEN_APP_PRIVATE_KEY }}
