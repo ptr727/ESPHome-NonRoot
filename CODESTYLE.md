@@ -98,10 +98,6 @@ Departures, stated on purpose so a reader does not "fix" them back:
 
 These rules apply repo-wide, in every directory. Markdown lints clean via `markdownlint-cli2` against the shared config. Spelling is US English via CSpell against the shared `cspell.json`, and the CI spelling gate covers `README.md` and `HISTORY.md` only. `HISTORY.md` mirrors the README's opening, and "Markdown" is a proper noun in prose. A repo excluding a subtree of its own that it does not treat as authored prose puts a `.markdownlint-cli2.jsonc` beside that content. That file carries its own `ignores`, instead of the repo editing the shared root config, whose contents are fleet-fixed. A committed data archive, a vendored theme, and a hand-maintained record each count as such a subtree. Those `ignores` patterns resolve against the directory holding them rather than against the repo root. So a repo-root-relative entry there matches nothing and reports no error saying so. Excluding through the CI workflow's own negated Markdown glob input instead is a CI-only fix. It leaves the same files flagged for anyone running the linter locally. The full rules are in the `comment-and-doc-style` Skill referenced above.
 
-### Human-Authored Comments
-
-Leave human-authored comments and emoji exactly as written. Do not reword, trim, reflow, or "clean" a comment a person wrote, even where it bends a rule above. Revise only agent-authored comments, and match the surrounding voice when you do. The rule to rewrite a comment fresh rather than bolt onto it governs agent-authored comments, and it does not license collapsing a maintainer's comment.
-
 ## .NET
 
 *This section applies only to the .NET side. A repo with no .NET projects still carries it (the file is carried whole) and ignores it.*
