@@ -33,7 +33,7 @@ jobs:
   # Single source of the release-gate decision (publish or not, stable or not), reused by every job below.
   plan:
     name: Plan release job
-    uses: ptr727/ProjectTemplate/.github/workflows/publish-plan-task.yml@57f55858b48da1c538da5b2b00cae08404b6b1d0 # 2.0.1724
+    uses: ptr727/ProjectTemplate/.github/workflows/publish-plan-task.yml@a335874b1d6483d965a25bf7ab6b44ee67fb1ffc # 2.0.1733
     with:
       event_name: ${{ github.event_name }}
       actor: ${{ github.actor }}
@@ -45,7 +45,7 @@ jobs:
     name: Validate job
     needs: [plan]
     if: ${{ needs.plan.outputs.publish == 'true' }}
-    uses: ptr727/ProjectTemplate/.github/workflows/validate-task.yml@57f55858b48da1c538da5b2b00cae08404b6b1d0 # 2.0.1724
+    uses: ptr727/ProjectTemplate/.github/workflows/validate-task.yml@a335874b1d6483d965a25bf7ab6b44ee67fb1ffc # 2.0.1733
     permissions:
       contents: read
 
@@ -54,7 +54,7 @@ jobs:
     name: Publish project release job
     needs: [plan, validate]
     if: ${{ needs.plan.outputs.publish == 'true' && needs.validate.result == 'success' }}
-    uses: ptr727/ProjectTemplate/.github/workflows/build-release-task.yml@57f55858b48da1c538da5b2b00cae08404b6b1d0 # 2.0.1724
+    uses: ptr727/ProjectTemplate/.github/workflows/build-release-task.yml@a335874b1d6483d965a25bf7ab6b44ee67fb1ffc # 2.0.1733
     permissions:
       contents: write
       # Lets the hub github-release job delete its transfer artifacts and dispatch a superseded release, though a Docker-only release uploads none.
@@ -83,7 +83,7 @@ jobs:
     name: Publish Docker Hub readme job
     needs: [plan, publish]
     if: ${{ needs.plan.outputs.publish == 'true' && needs.publish.result == 'success' }}
-    uses: ptr727/ProjectTemplate/.github/workflows/publish-docker-readme-task.yml@57f55858b48da1c538da5b2b00cae08404b6b1d0 # 2.0.1724
+    uses: ptr727/ProjectTemplate/.github/workflows/publish-docker-readme-task.yml@a335874b1d6483d965a25bf7ab6b44ee67fb1ffc # 2.0.1733
     permissions:
       contents: read
     secrets:
