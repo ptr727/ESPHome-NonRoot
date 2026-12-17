@@ -26,7 +26,8 @@
 		"vscode": {
 			"extensions": [
 				"davidanson.vscode-markdownlint",
-				"gruntfuggly.todo-tree",
+				"editorconfig.editorconfig",
+				"fanaticpythoner.better-todo-tree",
 				"ms-azuretools.vscode-docker",
 				"ms-python.black-formatter",
 				"ms-python.flake8",
@@ -34,7 +35,8 @@
 				"ms-python.python",
 				"ms-vscode.cpptools-extension-pack",
 				"redhat.vscode-yaml",
-				"streetsidesoftware.code-spell-checker"
+				"streetsidesoftware.code-spell-checker",
+				"yzhang.markdown-all-in-one"
 			]
 		}
 	}
