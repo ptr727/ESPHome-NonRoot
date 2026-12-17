@@ -43,9 +43,10 @@ jobs:
   # The same reusable gate the publisher runs, which adds the prose gate on a pull request and change-gates the compile test.
   validate:
     name: Validate job
-    uses: ptr727/ProjectTemplate/.github/workflows/validate-task.yml@f30e41081927241ce3a01011c323db23ae5f1cb1 # 2.0.1752
+    uses: ptr727/ProjectTemplate/.github/workflows/validate-task.yml@417a4aef12d2780c7e92d8663422ce12009f0042 # 2.0.1828
     permissions:
       contents: read
+      pull-requests: read
 
   # Build the image (amd64 only, no push) to prove it ships, publishing nothing, through the same release task and docker-prepare hook the publisher uses.
   # The Docker Hub secrets are mapped even on smoke, since the hub task logs in on every build for the higher rate limit.
@@ -53,7 +54,7 @@ jobs:
     name: Smoke build job
     needs: [changes]
     if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.release == 'true'
-    uses: ptr727/ProjectTemplate/.github/workflows/build-release-task.yml@f30e41081927241ce3a01011c323db23ae5f1cb1 # 2.0.1752
+    uses: ptr727/ProjectTemplate/.github/workflows/build-release-task.yml@417a4aef12d2780c7e92d8663422ce12009f0042 # 2.0.1828
     permissions:
       contents: read
     secrets:
