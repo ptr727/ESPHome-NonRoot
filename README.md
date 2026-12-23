@@ -231,7 +231,7 @@ I have no name!@012d4b62d376:/config$
 
 ## Questions or Issues
 
-File bug reports and feature requests in [GitHub Issues][issues-link], and ask questions in [GitHub Discussions][discussions-link].
+File bug reports, feature requests, and questions in [GitHub Issues][issues-link].
 
 ## Debugging
 
@@ -283,7 +283,6 @@ Licensed under the [MIT License][license]\
 
 [actions-link]: https://github.com/ptr727/ESPHome-NonRoot/actions
 [commits-link]: https://github.com/ptr727/ESPHome-NonRoot/commits/main
-[discussions-link]: https://github.com/ptr727/ESPHome-NonRoot/discussions
 [docker-hub-link]: https://hub.docker.com/r/ptr727/esphome-nonroot
 [github-link]: https://github.com/ptr727/ESPHome-NonRoot
 [issue-161-link]: https://github.com/ptr727/ESPHome-NonRoot/issues/161
