@@ -262,6 +262,8 @@ The third-party tools, libraries, and actions this project depends on.
 - [PlatformIO][platformio-link]: Embedded development toolchain and build system.
 - [pre-commit][pre-commit-link]: Git hook manager.
 - [Qodo][qodo-link]: AI code review service.
+- [ShellCheck][shellcheck-link]: Shell script linter.
+- [shfmt][shfmt-link]: Shell script formatter.
 - [uv][uv-link]: Python package and project manager.
 
 ## License
@@ -350,6 +352,8 @@ Licensed under the [MIT License][license]\
 [pre-commit-link]: https://pre-commit.com/
 [python-link]: https://hub.docker.com/_/python
 [qodo-link]: https://www.qodo.ai/
+[shellcheck-link]: https://www.shellcheck.net/
+[shfmt-link]: https://github.com/mvdan/sh
 [tz-link]: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 [uv-link]: https://docs.astral.sh/uv/
 [vscode-python-debug-link]: https://code.visualstudio.com/docs/python/debugging
