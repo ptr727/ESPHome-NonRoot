@@ -1,3 +1,5 @@
+# Install it with `uv tool install pre-commit` once per host.
+# Enable it once per clone with `python3 hub_fetch_run.py scripts/enable_hooks.py`.
 repos:
   - repo: local
     hooks:

@@ -231,7 +231,7 @@ I have no name!@012d4b62d376:/config$
 
 ## Questions or Issues
 
-File bug reports and feature requests in [GitHub Issues][issues-link], and ask questions in [GitHub Discussions][discussions-link].
+File bug reports, feature requests, and questions in [GitHub Issues][issues-link].
 
 ## Debugging
 
@@ -262,6 +262,8 @@ The third-party tools, libraries, and actions this project depends on.
 - [PlatformIO][platformio-link]: Embedded development toolchain and build system.
 - [pre-commit][pre-commit-link]: Git hook manager.
 - [Qodo][qodo-link]: AI code review service.
+- [ShellCheck][shellcheck-link]: Shell script linter.
+- [shfmt][shfmt-link]: Shell script formatter.
 - [uv][uv-link]: Python package and project manager.
 
 ## License
@@ -283,7 +285,6 @@ Licensed under the [MIT License][license]\
 
 [actions-link]: https://github.com/ptr727/ESPHome-NonRoot/actions
 [commits-link]: https://github.com/ptr727/ESPHome-NonRoot/commits/main
-[discussions-link]: https://github.com/ptr727/ESPHome-NonRoot/discussions
 [docker-hub-link]: https://hub.docker.com/r/ptr727/esphome-nonroot
 [github-link]: https://github.com/ptr727/ESPHome-NonRoot
 [issue-161-link]: https://github.com/ptr727/ESPHome-NonRoot/issues/161
@@ -351,6 +352,8 @@ Licensed under the [MIT License][license]\
 [pre-commit-link]: https://pre-commit.com/
 [python-link]: https://hub.docker.com/_/python
 [qodo-link]: https://www.qodo.ai/
+[shellcheck-link]: https://www.shellcheck.net/
+[shfmt-link]: https://github.com/mvdan/sh
 [tz-link]: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 [uv-link]: https://docs.astral.sh/uv/
 [vscode-python-debug-link]: https://code.visualstudio.com/docs/python/debugging
