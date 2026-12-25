@@ -35,7 +35,8 @@ jobs:
         with:
           filters: |
             release:
-              - 'Docker/**'
+              - 'Docker/Dockerfile'
+              - 'Docker/entrypoint/**'
               - 'version.json'
               - 'upstream-version.json'
               - '.github/actions/**'
