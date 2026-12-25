@@ -38,7 +38,7 @@ runs:
         fi
         diff="$(git diff --no-renames --name-only "$AFTER^1" "$AFTER")"
         # The stubs pinning the validate and release tasks are gated, so a hub bump compile-tests the hooks under the new validate task.
-        if grep -qE '^(Docker/|\.github/compile-test/|\.github/actions/(validate|docker-prepare)/|\.github/workflows/(test-pull-request|publish-release)\.yml$|upstream-version\.json$)' <<<"$diff"; then
+        if grep -qE '^(Docker/Dockerfile$|Docker/entrypoint/|\.github/compile-test/|\.github/actions/(validate|docker-prepare)/|\.github/workflows/(test-pull-request|publish-release)\.yml$|upstream-version\.json$)' <<<"$diff"; then
           compile true "image or compile inputs changed"
         fi
         compile false "image and compile inputs unchanged"
