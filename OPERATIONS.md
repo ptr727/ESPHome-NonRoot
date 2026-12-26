@@ -12,7 +12,7 @@ The local commit hook runs the diff-scoped prose gate and the line-ending check 
 
 **What pull request CI structurally cannot exercise:**
 
-- **The arm64 image.** The pull request smoke build and every `develop` publish build `linux/amd64` only. Only a full `main` publish builds `linux/amd64,linux/arm64`, so an arm64-only break first surfaces on `main`.
+- **The arm64 image.** The pull request smoke build builds `linux/amd64` only. Every publish, from `develop` or `main`, builds `linux/amd64,linux/arm64`, so an arm64-only break first surfaces on a publish.
 - **The firmware compile test, unless the change touches the image.** On a pull request run of `test-pull-request.yml`, the `validate` hook compiles only on a change to the image, to what is compiled in it, or to the hub pin. A change outside those paths merges without anything compiling firmware in the image.
 - **The bumped release task, on a hub pin bump.** A workflow-only pull request skips the smoke build, so a bump touching only workflow files never runs the bumped `build-release-task.yml` on its own pull request. A dispatch of `test-pull-request.yml` on the branch the bump merged into always smoke-builds under it. That run's aggregator is named `Check workflow status job`, so its result is advisory. Only the pull request's own run posts the required check, and only that run checks prose.
 - **A running dashboard.** No workflow starts the container and talks to the dashboard. A change that can affect the entrypoint, the dashboard, or file permissions is verified by building and running the image locally, per the runbook below.
@@ -37,7 +37,7 @@ The build names `linux/amd64`, which an arm64 host builds only under emulation, 
 
 The dashboard is then at `http://localhost:6052`. `docker exec -it --user 1001:100 esphome-test /bin/bash` attaches a shell as the non-root user, and `docker compose --file ./Docker/Compose.yml down --volumes` destroys the stack and its test volumes.
 
-Only a `main` publish builds arm64, so exercise an arm64 change locally with a multi-platform build. The platform that is not the host's own runs under emulation. Docker Desktop ships it, and a Linux Docker Engine host lacks it until the `binfmt` step installs it. Run the `binfmt` step once per boot, unless the host registers QEMU at boot, and `docker buildx create` once per machine. The build leaves its result in the build cache rather than loading an image to run:
+Only a publish builds arm64, so exercise an arm64 change locally with a multi-platform build. The platform that is not the host's own runs under emulation. Docker Desktop ships it, and a Linux Docker Engine host lacks it until the `binfmt` step installs it. Run the `binfmt` step once per boot, unless the host registers QEMU at boot, and `docker buildx create` once per machine. The build leaves its result in the build cache rather than loading an image to run:
 
 ```sh
 docker run --privileged --rm tonistiigi/binfmt --install all
