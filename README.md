@@ -231,7 +231,7 @@ I have no name!@012d4b62d376:/config$
 
 ## Questions or Issues
 
-File bug reports, feature requests, and questions in [GitHub Issues][issues-link].
+Report a bug in [GitHub Issues][issues-link]. This repository takes bug reports only. See [`CONTRIBUTING.md`][contributing] for what a report needs.
 
 ## Debugging
 
@@ -294,6 +294,7 @@ Licensed under the [MIT License][license]\
 
 <!-- Repo -->
 
+[contributing]: ./CONTRIBUTING.md
 [devcontainer]: ./.devcontainer/devcontainer.json
 [docker-prepare-hook]: ./.github/actions/docker-prepare/action.yml
 [dockerfile]: ./Docker/Dockerfile
