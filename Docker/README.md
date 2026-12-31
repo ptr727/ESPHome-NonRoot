@@ -10,13 +10,14 @@ Licensed under the [MIT License](https://github.com/ptr727/ESPHome-NonRoot/blob/
 
 ## Project
 
-Code and pipeline are on [GitHub](https://github.com/ptr727/ESPHome-NonRoot). Docker images are published on [Docker Hub](https://hub.docker.com/r/ptr727/esphome-nonroot). A new upstream ESPHome release is picked up by an automated version-bump pull request and published on the next scheduled (weekly) or manually triggered release run.
+Code and pipeline are on [GitHub](https://github.com/ptr727/ESPHome-NonRoot). Docker images are published on [Docker Hub](https://hub.docker.com/r/ptr727/esphome-nonroot). A new upstream ESPHome release is picked up by an automated version-bump pull request, and publishes as soon as automation merges it to `main`. The image is also rebuilt weekly on Monday, and on demand.
 
 ## Docker Tags
 
 - `latest`: Latest `main` branch build.
 - `develop`: Latest `develop` branch build.
-- `<version>`: Specific ESPHome version (e.g. `2026.6.2`).
+- `<release-version>`: The release version of a build, from either branch, matching its GitHub release.
+- `<version>`: Specific ESPHome version from a `main` build (e.g. `2026.6.2`).
 
 ## Platform Support
 

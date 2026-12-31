@@ -12,6 +12,7 @@ on:
     - cron: '0 6 * * *'
   workflow_dispatch:
 
+# GOVERNANCE.md "Workflow YAML Conventions" Concurrency exception (5).
 concurrency:
   # Ref-independent so a scheduled run and a manual dispatch cannot race the shared bump branch.
   group: ${{ github.workflow }}
@@ -22,9 +23,7 @@ jobs:
   check-upstream-dependency:
     name: Check upstream dependency job
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
+    permissions: {}
 
     steps:
 

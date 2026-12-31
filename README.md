@@ -8,14 +8,14 @@ ESPHome docker container that supports non-root operation.
 - **Versioned Releases**: Each version is published as a [GitHub release][releases-link].
 - **Docker Images**: Docker image is published on [Docker Hub][docker-hub-link].
 
-Image is rebuilt on the weekly schedule and on demand, picking up the latest tracked ESPHome release and upstream container updates.
-
 ### Build Status <!-- omit from toc -->
 
 [![Last Commit][last-commit-shield]][commits-link]\
 [![Workflow Status][workflow-status-shield]][actions-link]
 
 ### Releases <!-- omit from toc -->
+
+The image is rebuilt and published weekly on Monday, on demand, or when an automated update of the upstream version reaches `main`. A GitHub release follows when the version is new. Each build picks up the tracked ESPHome release and upstream container updates.
 
 [![GitHub Release][release-version-shield]][releases-link]\
 [![GitHub Pre-Release][pre-release-version-shield]][releases-link]\
@@ -237,7 +237,7 @@ Report a bug in [GitHub Issues][issues-link]. This repository takes bug reports 
 
 The [included][devcontainer] [Dev Container][devcontainer-link] can be used for [ESPHome Python][vscode-python-debug-link] or [PlatformIO C++][pio-debug-link] debugging in VSCode.
 
-Detailed debug setup details are beyond the scope of this project, refer to my [ESPHome-Config][esphome-config-link] project for slightly more complete debugging setup instructions.
+Detailed debug setup details are beyond the scope of this project.
 
 ## 3rd Party Tools
 
@@ -315,7 +315,6 @@ Licensed under the [MIT License][license]\
 [editorconfig-checker-link]: https://github.com/editorconfig-checker/editorconfig-checker
 [esphome-buildpath-link]: https://esphome.io/components/esphome.html
 [esphome-buildpath-sets-link]: https://github.com/esphome/esphome/blob/2024.5.5/esphome/core/config.py#L204
-[esphome-config-link]: https://github.com/ptr727/ESPHome-Config
 [esphome-datadir-default-link]: https://github.com/esphome/esphome/blob/2024.5.5/esphome/core/__init__.py#L599
 [esphome-datadir-link]: https://github.com/esphome/esphome/blob/2024.5.5/esphome/core/__init__.py#L595
 [esphome-docker-link]: https://hub.docker.com/r/esphome/esphome
