@@ -15,7 +15,7 @@ ESPHome docker container that supports non-root operation.
 
 ### Releases <!-- omit from toc -->
 
-A release happens weekly on Monday, on demand, or when an automated update of the upstream version reaches `main`. Each build picks up the tracked ESPHome release and upstream container updates.
+The image is rebuilt and published weekly on Monday, on demand, or when an automated update of the upstream version reaches `main`. A GitHub release follows when the version is new. Each build picks up the tracked ESPHome release and upstream container updates.
 
 [![GitHub Release][release-version-shield]][releases-link]\
 [![GitHub Pre-Release][pre-release-version-shield]][releases-link]\
