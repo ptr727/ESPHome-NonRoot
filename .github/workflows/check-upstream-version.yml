@@ -10,6 +10,7 @@ on:
     - cron: '0 5 * * *'
   workflow_dispatch:
 
+# GOVERNANCE.md "Workflow YAML Conventions" Concurrency exception (5).
 concurrency:
   # Ref-independent so a scheduled run and a manual dispatch cannot race the shared upstream-version-* branches.
   group: ${{ github.workflow }}
